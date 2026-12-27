@@ -501,6 +501,7 @@ void TelnetState::tstack(Runtime *conn, int ch)
 #endif
 		rcvd_iac = true;
 
+#ifdef MCCP4
 		if (ch == TELOPT_COMPRESS4)
 		{
 			reply(IAC, DO, TELOPT_COMPRESS4);
@@ -511,13 +512,16 @@ void TelnetState::tstack(Runtime *conn, int ch)
 			mode = 0;
 			return;
 		}
+#endif
 
+#ifdef MCCP
 		if (ch == TELOPT_COMPRESS2)
 		{
 			reply(IAC, DO, TELOPT_COMPRESS2);
 			mode = 0;
 			return;
 		}
+#endif
 
 		if (ch == TELOPT_EOR)
 		{
